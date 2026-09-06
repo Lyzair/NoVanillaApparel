@@ -73,18 +73,18 @@ internal static class NoVanillaApparel
             }
         }
 
-        for (var i = apparelToRemove.Count - 1; i > 0; i--)
+        foreach (var def in apparelToRemove)
         {
-            apparelToRemove[i].generateCommonality = 0;
-            apparelToRemove[i].weaponTags = [];
-            apparelToRemove[i].tradeTags = [];
-            apparelToRemove[i].apparel.tags = [];
-            apparelToRemove[i].apparel.canBeGeneratedToSatisfyWarmth = false;
-            apparelToRemove[i].apparel.canBeDesiredForIdeo = false;
-            apparelToRemove[i].apparel.canBeGeneratedToSatisfyToxicEnvironmentResistance = false;
-
-            GenGeneric.InvokeStaticMethodOnGenericType(typeof(DefDatabase<>), typeof(ThingDef), "Remove",
-                apparelToRemove[i]);
+            def.generateCommonality = 0;
+            def.weaponTags = [];
+            def.tradeTags = [];
+            def.apparel.tags = [];
+            def.apparel.canBeGeneratedToSatisfyWarmth = false;
+            def.apparel.canBeDesiredForIdeo = false;
+            def.apparel.canBeGeneratedToSatisfyToxicEnvironmentResistance = false;
+            def.destroyOnDrop = true;
+            def.scatterableOnMapGen = false;
+            def.tradeability = Tradeability.None;
         }
 
         DefDatabase<ThingDef>.ResolveAllReferences();
@@ -105,6 +105,6 @@ internal static class NoVanillaApparel
         var vanillaNames = new List<string>();
         apparelToRemove.ForEach(def => vanillaNames.Add(def.label));
         Log.Message(
-            $"[NoVanillaApparel]: Removed {apparelToRemove.Count} vanilla apparel: {string.Join(",", vanillaNames)}");
+            $"[NoVanillaApparel]: Disabled {apparelToRemove.Count} vanilla apparel: {string.Join(",", vanillaNames)}");
     }
 }
