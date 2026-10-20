@@ -54,17 +54,17 @@ internal static class NoVanillaApparel
                 remove = true;
             }
 
-            if (!remove && settings.RemoveArmor)
+            if (!remove && settings.RemoveArmor && (thingDef.StatBaseDefined(StatDefOf.ArmorRating_Blunt) &&
+                                                    thingDef.GetStatValueAbstract(StatDefOf.ArmorRating_Blunt) >
+                                                    ArmorLimit ||
+                                                    thingDef.StatBaseDefined(StatDefOf.ArmorRating_Sharp) &&
+                                                    thingDef.GetStatValueAbstract(StatDefOf.ArmorRating_Sharp) >
+                                                    ArmorLimit ||
+                                                    thingDef.StatBaseDefined(StatDefOf.StuffEffectMultiplierArmor) &&
+                                                    thingDef.GetStatValueAbstract(StatDefOf
+                                                        .StuffEffectMultiplierArmor) > ArmorLimit))
             {
-                if (thingDef.StatBaseDefined(StatDefOf.ArmorRating_Blunt) &&
-                    thingDef.GetStatValueAbstract(StatDefOf.ArmorRating_Blunt) > ArmorLimit ||
-                    thingDef.StatBaseDefined(StatDefOf.ArmorRating_Sharp) &&
-                    thingDef.GetStatValueAbstract(StatDefOf.ArmorRating_Sharp) > ArmorLimit ||
-                    thingDef.StatBaseDefined(StatDefOf.StuffEffectMultiplierArmor) &&
-                    thingDef.GetStatValueAbstract(StatDefOf.StuffEffectMultiplierArmor) > ArmorLimit)
-                {
-                    remove = true;
-                }
+                remove = true;
             }
 
             if (remove)

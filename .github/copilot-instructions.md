@@ -1,52 +1,48 @@
-# GitHub Copilot Instructions for No Vanilla Apparel Mod
+# GitHub Copilot Instructions for "No Vanilla Apparel" Mod Project
+
+Welcome to the "No Vanilla Apparel" RimWorld modding project. This document provides instructions and guidelines for using GitHub Copilot effectively in our project.
 
 ## Mod Overview and Purpose
 
-The "No Vanilla Apparel" mod is designed for RimWorld to enhance gameplay by removing all vanilla apparel from the game environment. The primary purpose of this mod is to ensure that only apparel from other mods is available in the game, providing players with a unique and tailored experience.
-
-The mod achieves this by disabling the spawning and usage of vanilla apparel and their recipes. This ensures that new vanilla apparel does not appear during gameplay, although existing apparel from saved games and scenarios will remain unaffected. It's important to note that the base classes of apparel are left intact to maintain mod compatibility.
-
-**Potential Issues:** The mod may cause errors if no other apparel-mods are loaded, as it is designed to work alongside additional apparel modifications.
+The "No Vanilla Apparel" mod is designed to enhance gameplay by removing all vanilla apparel from RimWorld. Its primary objective is to ensure that no vanilla apparel items spawn or are available for crafting, thereby encouraging the use of modded apparel items only. This is especially beneficial for players who prefer a more customized or thematic gameplay experience, purely utilizing mod-added apparel.
 
 ## Key Features and Systems
 
-- **Vanilla Apparel Removal:** The mod iterates through all apparel items in the game, setting their properties to prevent them from spawning and being usable.
-- **Layer-Specific Toggles:** Headgear, upper body, lower body, utility (belt layer), and armor removal are controlled independently so utility items (such as shield belts) can be kept.
-- **Recipe Inhibition:** Vanilla apparel recipes are disabled to ensure factions cannot produce them.
-- **Compatibility with Other Mods:** The mod is designed to be used with other apparel mods, leaving the base classes untouched for versatility.
+- **No Vanilla Apparel Spawning**: The mod iterates through all existing apparel items and sets their properties to values that prevent them from spawning.
+- **Recipe Restrictions**: Mod ensures that vanilla apparel cannot be crafted by any faction, keeping the focus on modded apparel.
+- **Save and Start Compatibility**: Existing saves and scenario-starts remain unaffected; however, no new vanilla apparel should spawn once the mod is active.
+- **Base-Class Integrity**: Apparel base classes remain unchanged to ensure compatibility with other mods that might use these classes.
 
 ## Coding Patterns and Conventions
 
-- The mod is developed using C# and targets the .NET Framework versions 4.7.2, 4.8, and 4.8.1.
-- Classes are defined with an emphasis on internal visibility to encapsulate logic and maintain focus on mod-specific operations.
-
-### Key Classes & Files:
-- **NoVanillaApparel.cs:** Contains static methods to iterate through and modify apparel items.
-- **NoVanillaApparelMod.cs:** Acts as the main entry point, inheriting from `Mod`, which initializes the mod.
-- **NoVanillaApparelSettings.cs:** Handles any settings-related functionalities, inheriting from `ModSettings`.
+- **Project Structure**: The C# files are structured within the `NoVanillaApparel` namespace to encapsulate all related functionality. 
+- **Naming Conventions**: Classes and methods use PascalCase (e.g., `NoVanillaApparelMod`, `DoSettingsWindowContents`).
+- **Method Purity**: Methods that alter game data are designed to minimize side-effects outside of intended functionality.
 
 ## XML Integration
 
-While this mod predominantly focuses on C# coding, XML files may be used for configuration and settings within the game. The mod is not heavily reliant on XML; however, any extensions or future enhancements might involve XML for defining mod settings or additional integration points.
+- **Absence of XML Files**: Currently, the project doesn't utilize any XML defs, focusing purely on C# scripting for its functionality.
 
 ## Harmony Patching
 
-The mod employs Harmony for targeted patching, ensuring that modifications to apparel properties do not interfere with the core mechanics of the game and other mods. This allows for dynamic changes during gameplay without altering the core game files permanently. 
-
-- Utilize `HarmonyPatch` to apply changes selectively and revert them when necessary.
-- Ensure patches are well-documented and limited to avoid performance issues.
+- **Harmony Integration**: Utilize the Harmony library for patching methods if needed. Ensure patches are targeted and well-documented to prevent conflicts with other mods. 
+- **Patch Location**: Any Harmony patches should be placed within their respective C# files, encapsulated in a `static` class and prefixed with `Patch`.
 
 ## Suggestions for Copilot
 
-When using GitHub Copilot to assist in writing or enhancing this mod, consider the following:
+To maximize your use of GitHub Copilot in this project, consider the following suggestions:
 
-- **Iterate Efficiently:** Use Copilot to automate repetitive tasks such as iterating through lists of apparel objects.
-- **Harmony Patching:** Assist with generating boilerplate code for new Harmony patches.
-- **Robust Error Handling:** Implement error-checking code, especially where user-generated content (from other mods) might conflict.
-- **Testing & Debugging Aids:** Generate unit tests or debug utilities to rapidly validate assumptions about gameplay behavior.
-- **User Feedback Integration:** Allow Copilot to suggest enhancements based on user feedback data and common usage patterns.
+1. **Use Descriptive Comments**: When writing new methods or classes, add detailed comments about their functionality. This helps Copilot suggest better and context-aware code completions.
+  
+2. **Leverage Copilot for Iterative Tasks**: When iterating over game objects or settings, allow Copilot to generate template code for loops and collections.
+  
+3. **Implementing Undo Operations**: If implementing changes to save data, prompt Copilot to suggest undo operations for better user experience.
 
-Feel free to reach out with suggestions or further customizations to enhance this mod's functionality!
+4. **Error Handling**: Use Copilot to suggest robust error handling mechanisms, especially when dealing with game state changes.
+
+5. **Explore Edge Cases**: Prompt Copilot for suggestions on handling edge cases, such as the absence of compatible mods when no vanilla apparel is present.
+
+These guidelines and suggestions aim to streamline the development process while ensuring high code quality and mod functionality. Happy coding!
 
 ## Project Solution Guidelines
 - Relevant mod XML files are included as Solution Items under the solution folder named XML, these can be read and modified from within the solution.
@@ -55,3 +51,11 @@ Feel free to reach out with suggestions or further customizations to enhance thi
 - When making functional changes in this mod, ensure the documented features stay in sync with implementation; use the in-solution `.github` copy as the primary file.
 - In the solution is also a project called Assembly-CSharp, containing a read-only version of the decompiled game source, for reference and debugging purposes.
 - For any new documentation, update this copilot-instructions.md file rather than creating separate documentation files.
+
+
+## Hard rules (must follow)
+- Do NOT run commands that modify the repo (no git commit, git apply, dotnet format) unless explicitly asked.
+- Prefer minimal reads: read only the smallest code region needed (around the suspicious lines).
+- When mentioning SonarQube issues, automatically use the SonarQube MCP service to fetch and address issues instead of making inferred fixes without querying SonarQube first.
+- When mentioning the rimworld log, automatically use the Rimworld MCP service to fetch the log.
+
